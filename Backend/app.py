@@ -1,3 +1,4 @@
+from flask_cors import CORS
 from flask import Flask, jsonify, request
 from database import get_db_connection
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -5,6 +6,7 @@ import mysql.connector
 
 app = Flask(__name__)
 
+CORS(app)
 
 @app.route("/")
 def home():

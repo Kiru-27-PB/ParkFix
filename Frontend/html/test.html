@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ParkFix Connection Test</title>
+</head>
+<body>
+
+    <h1>ParkFix</h1>
+
+    <button onclick="testConnection()">Connect to Backend</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function testConnection() {
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/");
+
+                const data = await response.text();
+
+                document.getElementById("result").innerText = data;
+
+            } catch (error) {
+
+                document.getElementById("result").innerText =
+                    "Backend connection failed!";
+
+                console.error(error);
+            }
+        }
+    </script>
+
+</body>
+</html>
